@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CRUD de Productos</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">CRUD de Productos</h2>
+
+    <a href="/nuevo" class="btn btn-primary mb-3">
+        Nuevo Producto
+    </a>
+
+    <form class="mb-3" method="get" th:action="@{/}">
+
+        <div class="input-group">
+
+            <input type="text"
+                name="buscar"
+                class="form-control"
+                placeholder="Buscar producto..."
+                th:value="${buscar}">
+
+            <button class="btn btn-primary" type="submit">
+                Buscar
+            </button>
+
+        </div>
+
+    </form>
+
+    <table class="table table-bordered table-hover">
+
+        <thead class="table-dark">
+
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th width="180">Acciones</th>
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        <tr th:each="producto : ${productos.content}">
+
+            <td th:text="${producto.id}"></td>
+
+            <td th:text="${producto.nombre}"></td>
+
+            <td th:text="${producto.precio}"></td>
+
+            <td th:text="${producto.stock}"></td>
+
+            <td>
+
+                <a class="btn btn-warning btn-sm"
+                   th:href="@{/editar/{id}(id=${producto.id})}">
+                    Editar
+                </a>
+
+                <a class="btn btn-danger btn-sm"
+                   th:href="@{/eliminar/{id}(id=${producto.id})}">
+                    Eliminar
+                </a>
+
+            </td>
+
+        </tr>
+
+        </tbody>
+
+    </table>
+
+    <nav class="mt-4">
+        <ul class="pagination justify-content-center">
+
+            <!-- Botón ANTERIOR -->
+            <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
+                <a class="page-link"
+                    th:href="@{/(page=${currentPage - 1}, buscar=${buscar})}">
+                        Anterior
+                    </a>
+            </li>
+
+            <!-- Números de página -->
+            <li class="page-item"
+                th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
+                th:classappend="${i == currentPage} ? 'active'">
+
+                <a class="page-link"
+                    th:href="@{/(page=${i}, buscar=${buscar})}"
+                    th:text="${i + 1}">
+                    </a>
+
+            </li>
+
+            <!-- Botón SIGUIENTE -->
+            <li class="page-item"
+                th:classappend="${currentPage + 1 >= totalPages} ? 'disabled'">
+
+                <a class="page-link"
+                th:href="@{/(page=${currentPage + 1}, buscar=${buscar})}">
+                    Siguiente
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+</div>
+
+</body>
+</html>
